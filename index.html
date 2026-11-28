@@ -564,6 +564,7 @@ function App() {
   }
   function togglePaye(id) { majVentes((vs) => vs.map((v) => (v.id === id ? { ...v, paye: !v.paye } : v))); }
   function toggleTexte(id) { majVentes((vs) => vs.map((v) => (v.id === id ? { ...v, texteRecu: !v.texteRecu } : v))); }
+  function toggleTexteGroupe(groupeId, valeur) { majVentes((vs) => vs.map((v) => (v.groupeId === groupeId ? { ...v, texteRecu: valeur } : v))); }
   function updateBilanExtra(key, field, value) { majBilanExtra((b) => ({ ...b, [key]: { ...b[key], [field]: value } })); }
 
   const bonEditingRef = useRef(false);
@@ -1037,6 +1038,11 @@ function App() {
                     <span className="chip" style={{ background: v.texteRecu ? "#eaf3ec" : "#f2ede2", color: v.texteRecu ? "#3d6b4a" : "#8b8478" }} onClick={() => toggleTexte(v.id)}>
                       {v.texteRecu ? "FACTURÉ" : "Non facturé"}
                     </span>
+                    {v.groupeId && (
+                      <span className="chip" style={{ background: "#f0e6d2", color: "#8a6a2f", fontSize: 11 }} onClick={() => { var allFacture = ventes.filter(x => x.groupeId === v.groupeId).every(x => x.texteRecu); toggleTexteGroupe(v.groupeId, !allFacture); }}>
+                        {ventes.filter(x => x.groupeId === v.groupeId).every(x => x.texteRecu) ? "Tout défacturer" : "Tout facturer"}
+                      </span>
+                    )}
                     <span className="chip" style={{ background: v.paye ? "#eaf3ec" : "#fbe9e6", color: v.paye ? "#3d6b4a" : "#a8412f" }} onClick={() => togglePaye(v.id)}>
                       € {v.paye ? "Payé" : "Non payé"}
                     </span>
